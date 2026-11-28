@@ -24,7 +24,7 @@ buildscript {
   dependencies {
     classpath("com.android.tools.build:gradle") {
       version {
-        strictly("9.2.1")
+        strictly("9.5.3")
       }
     }
     classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${libs.versions.kotlin.get()}")

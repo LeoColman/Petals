@@ -6,7 +6,7 @@
 
 @file:Repository("https://bindings.krzeminski.it")
 @file:DependsOn("actions:checkout:v7")
-@file:DependsOn("actions:setup-java:v5")
+@file:DependsOn("actions:setup-java:v6")
 @file:DependsOn("actions:upload-artifact:v7")
 @file:DependsOn("gradle:actions__setup-gradle:v5")
 @file:DependsOn("peaceiris:actions-gh-pages:v4")
@@ -32,7 +32,7 @@ workflow(
   sourceFile = __FILE__
 ) {
   job(id = "kover-coverage", runsOn = RunnerType.UbuntuLatest) {
-    uses(name = "Setup JDK", action = SetupJava(javaVersion = "17", distribution = SetupJava.Distribution.Adopt))
+    uses(name = "Setup JDK", action = SetupJava(javaVersion = "25", distribution = SetupJava.Distribution.Temurin))
     uses(name = "Checkout", action = Checkout())
     uses(name = "Setup Gradle", action = ActionsSetupGradle())
 

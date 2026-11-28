@@ -5,7 +5,7 @@
 
 @file:Repository("https://bindings.krzeminski.it")
 @file:DependsOn("actions:checkout:v7")
-@file:DependsOn("actions:setup-java:v5")
+@file:DependsOn("actions:setup-java:v6")
 @file:DependsOn("gradle:actions__setup-gradle:v5")
 @file:DependsOn("entrostat:git-secret-action:v4")
 
@@ -33,7 +33,7 @@ workflow(
   ) {
     val variant = expr { "matrix.variant" }
 
-    uses(name = "Setup JDK", action = SetupJava(javaVersion = "17", distribution = SetupJava.Distribution.Adopt))
+    uses(name = "Setup JDK", action = SetupJava(javaVersion = "25", distribution = SetupJava.Distribution.Temurin))
     uses(name = "Checkout", action = Checkout())
     uses(name = "Reveal Secrets", action = GitSecretAction(gpgPrivateKey = expr { GPG_KEY }))
 

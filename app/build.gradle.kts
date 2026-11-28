@@ -43,7 +43,11 @@ repositories {
 
 android {
   namespace = "br.com.colman.petals"
-  compileSdk = 36
+  compileSdk {
+    version = release(37) {
+      minorApiLevel = 1
+    }
+  }
 
   defaultConfig {
     applicationId = "br.com.colman.petals"
@@ -307,12 +311,13 @@ tasks.withType<Test> {
   systemProperty("kotest.framework.config.fqn", "br.com.colman.petals.KotestConfig")
 }
 
-tasks.detekt {
-  dependsOn("detektMain", "detektTest")
-}
+// detekt 1.23 resolves types with a Kotlin 2.0 compiler, which can't read the Kotlin 2.2+ metadata of our
+// dependencies, so detektMain and detektTest report false positives. The plain task reads sources only,
+// so it is pointed at every source set instead of the default main and test.
 detekt {
   buildUponDefaultConfig = true
   autoCorrect = true
+  source.setFrom("src/main/kotlin", "src/test/kotlin", "src/androidTest/kotlin", "src/playstore/kotlin")
 }
 
 java {

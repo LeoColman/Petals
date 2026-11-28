@@ -5,11 +5,11 @@
 
 @file:Repository("https://bindings.krzeminski.it")
 @file:DependsOn("actions:checkout:v7")
-@file:DependsOn("actions:setup-java:v5")
+@file:DependsOn("actions:setup-java:v6")
 @file:DependsOn("gradle:actions__setup-gradle:v5")
 @file:DependsOn("entrostat:git-secret-action:v4")
 @file:DependsOn("ruby:setup-ruby:v1")
-@file:DependsOn("softprops:action-gh-release:v2")
+@file:DependsOn("softprops:action-gh-release:v3")
 
 import io.github.typesafegithub.workflows.actions.actions.Checkout
 import io.github.typesafegithub.workflows.actions.actions.SetupJava
@@ -59,7 +59,7 @@ workflow(
         """.trimIndent()
     )
 
-    uses(name = "Setup JDK", action = SetupJava(javaVersion = "17", distribution = SetupJava.Distribution.Adopt))
+    uses(name = "Setup JDK", action = SetupJava(javaVersion = "25", distribution = SetupJava.Distribution.Temurin))
     uses(name = "Setup Gradle", action = ActionsSetupGradle())
     uses(name = "Checkout with SSHKey", action = Checkout(sshKey = expr { secrets["RELEASE_KEY"]!!}))
     uses(name = "Reveal Secrets", action = GitSecretAction(gpgPrivateKey = expr { GPG_KEY }))
@@ -92,7 +92,7 @@ workflow(
 
     run(name = "Create Playstore Bundle", command = "./gradlew clean bundlePlaystoreRelease")
 
-    uses(action = SetupRuby(rubyVersion = "4.0.9"))
+    uses(action = SetupRuby(rubyVersion = "4.0.10"))
     run(
       name = "Publish to Playstore",
       workingDirectory = "fastlane",
