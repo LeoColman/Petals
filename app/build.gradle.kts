@@ -242,7 +242,7 @@ dependencies {
   implementation(libs.bundles.date.time)
 
   // Detekt
-  detektPlugins(libs.detekt.formatting)
+  detektPlugins(libs.detekt.ktlint.wrapper)
 
   coreLibraryDesugaring(libs.android.desugar.jdk) {
     because("We want to use features from Java 8+, and this is the way to do it in Android")
@@ -311,13 +311,17 @@ tasks.withType<Test> {
   systemProperty("kotest.framework.config.fqn", "br.com.colman.petals.KotestConfig")
 }
 
-// detekt 1.23 resolves types with a Kotlin 2.0 compiler, which can't read the Kotlin 2.2+ metadata of our
-// dependencies, so detektMain and detektTest report false positives. The plain task reads sources only,
-// so it is pointed at every source set instead of the default main and test.
+tasks.detekt {
+  dependsOn("detektMain", "detektTest")
+}
 detekt {
   buildUponDefaultConfig = true
   autoCorrect = true
-  source.setFrom("src/main/kotlin", "src/test/kotlin", "src/androidTest/kotlin", "src/playstore/kotlin")
+}
+val generatedSources = layout.buildDirectory.dir("generated").get().asFile
+tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
+  // The variant tasks also pick up generated sources, such as SQLDelight's queries and models
+  exclude { it.file.startsWith(generatedSources) }
 }
 
 java {

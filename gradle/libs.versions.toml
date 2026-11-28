@@ -1,7 +1,7 @@
 [versions]
 datastore = "1.3.0"
 compose = "1.13.0"
-detekt = "1.23.8"
+detekt = "2.0.0-alpha.6"
 documentfile = "1.1.0"
 glance = "1.2.0"
 koin = "4.2.2"
@@ -31,7 +31,7 @@ compose-tabler-icons = "br.com.devsrsouza.compose.icons:tabler-icons:1.1.1"
 compose-ui-test = { module = "androidx.compose.ui:ui-test", version.ref = "compose" }
 datastore-android = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 datastore-core = { module = "androidx.datastore:datastore-core", version.ref = "datastore" }
-detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
+detekt-ktlint-wrapper = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
 grafima = "io.grafima:grafima:1.2.0"
 koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
 koin-compose = { module = "io.insert-koin:koin-androidx-compose", version.ref = "koin" }
@@ -112,7 +112,7 @@ mockk-android = ["mockk-android", "mockk-agent"]
 
 
 [plugins]
-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 sqldelight = { id = "app.cash.sqldelight", version.ref = "sqldelight" }
 kotlinx-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlinx-kover = { id = "org.jetbrains.kotlinx.kover", version = "0.9.11" }
