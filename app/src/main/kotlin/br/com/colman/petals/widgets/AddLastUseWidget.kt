@@ -260,7 +260,7 @@ class AddLastUseWidget : GlanceAppWidget() {
     ) {
       Spacer(modifier = GlanceModifier.width(8.dp))
       Text(
-        text = String.format(amountGrams, usedAmount),
+        text = String.format(context.resources.configuration.locales[0], amountGrams, usedAmount),
         style = TextStyle(
           color = ColorProvider(
             day = darkColors.onBackground,

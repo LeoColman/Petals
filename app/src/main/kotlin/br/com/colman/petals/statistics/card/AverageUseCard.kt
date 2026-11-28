@@ -37,6 +37,7 @@ import br.com.colman.petals.settings.SettingsRepository
 import br.com.colman.petals.use.repository.Use
 import br.com.colman.petals.use.repository.totalCost
 import br.com.colman.petals.use.repository.totalGrams
+import br.com.colman.petals.utils.currentLocale
 import compose.icons.TablerIcons
 import compose.icons.tablericons.CalendarStats
 import compose.icons.tablericons.ChartPie
@@ -92,7 +93,7 @@ private fun AverageUseCardTitle(uses: Int, grams: BigDecimal, period: LocalDateR
 
   Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp), CenterVertically) {
     IconText(TablerIcons.ChartPie, pluralStringResource(amount_uses, uses, uses))
-    IconText(TablerIcons.Scale, stringResource(amount_grams, "%.2f".format(grams)))
+    IconText(TablerIcons.Scale, stringResource(amount_grams, "%.2f".format(currentLocale(), grams)))
     IconText(TablerIcons.CalendarStats, pluralStringResource(amount_days, amountDays, amountDays))
   }
 }
@@ -136,10 +137,11 @@ private fun AverageUseList(uses: List<Use>, period: LocalDateRange) {
 
 @Composable
 private fun AverageListItem(label: String, grams: Double, cost: Double, uses: Double) {
+  val locale = currentLocale()
   Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly) {
     Text(stringResource(average_per, label), Modifier.padding(2.dp))
-    Text(stringResource(amount_grams_short, "%.2f".format(grams)), Modifier.padding(2.dp))
-    Text(getCurrencyIcon() + "%.2f".format(cost), Modifier.padding(2.dp))
+    Text(stringResource(amount_grams_short, "%.2f".format(locale, grams)), Modifier.padding(2.dp))
+    Text(getCurrencyIcon() + "%.2f".format(locale, cost), Modifier.padding(2.dp))
     Text(pluralStringResource(amount_uses, uses.toInt(), uses.toInt()), Modifier.padding(2.dp))
   }
 }

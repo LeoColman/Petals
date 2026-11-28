@@ -47,6 +47,7 @@ import br.com.colman.petals.R.string.effective_abstinence_unavailable
 import br.com.colman.petals.R.string.symptoms_introduction
 import br.com.colman.petals.settings.SettingsRepository
 import br.com.colman.petals.use.repository.UseRepository
+import br.com.colman.petals.utils.currentLocale
 import br.com.colman.petals.withdrawal.data.ChartConfig
 import br.com.colman.petals.withdrawal.tolerance.AbstinenceEstimate
 import br.com.colman.petals.withdrawal.tolerance.EstimateMode.Disabled
@@ -148,7 +149,7 @@ private fun Duration.asDays(): String {
   val days = seconds.toDouble() / SecondsPerDay
   val rounded = (days * 10).roundToInt() / 10.0
   val quantity = if (rounded == 1.0) 1 else 2
-  return pluralStringResource(amount_days, quantity, "%.1f".format(rounded))
+  return pluralStringResource(amount_days, quantity, "%.1f".format(currentLocale(), rounded))
 }
 
 @Composable
@@ -164,7 +165,7 @@ private fun WithdrawalChartBox(chartConfig: ChartConfig, effectiveAbstinence: Du
     WithdrawalChart(
       effectiveAbstinence = effectiveAbstinence,
       data = chartConfig.data,
-      graphTitle = { getString(chartConfig.title, "%.2f".format(it ?: 0.0)) },
+      graphTitle = { getString(chartConfig.title, "%.2f".format(resources.configuration.locales[0], it ?: 0.0)) },
       verticalAxisTitle = stringResource(chartConfig.verticalAxisTitle),
       horizontalAxisTitle = stringResource(chartConfig.horizontalAxisTitle),
       maxX = chartConfig.maxX,
