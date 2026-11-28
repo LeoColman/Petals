@@ -43,7 +43,11 @@ repositories {
 
 android {
   namespace = "br.com.colman.petals"
-  compileSdk = 36
+  compileSdk {
+    version = release(37) {
+      minorApiLevel = 1
+    }
+  }
 
   defaultConfig {
     applicationId = "br.com.colman.petals"
