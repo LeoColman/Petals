@@ -5,8 +5,8 @@
 
 @file:Repository("https://bindings.krzeminski.it")
 @file:DependsOn("actions:checkout:v7")
-@file:DependsOn("actions:setup-java:v5")
-@file:DependsOn("actions:cache:v4")
+@file:DependsOn("actions:setup-java:v6")
+@file:DependsOn("actions:cache:v6")
 @file:DependsOn("actions:upload-artifact:v7")
 @file:DependsOn("gradle:actions__setup-gradle:v5")
 
@@ -38,7 +38,7 @@ workflow(
   // Its own workflow rather than folded into unit tests: it needs KVM, it is far slower, and a
   // failure here means something different from a JVM test failure.
   job(id = "instrumented-test", runsOn = RunnerType.UbuntuLatest, timeoutMinutes = 45) {
-    uses(name = "Setup JDK", action = SetupJava(javaVersion = "17", distribution = SetupJava.Distribution.Adopt))
+    uses(name = "Setup JDK", action = SetupJava(javaVersion = "25", distribution = SetupJava.Distribution.Temurin))
     uses(name = "Checkout", action = Checkout())
     uses(name = "Setup Gradle", action = ActionsSetupGradle())
 
