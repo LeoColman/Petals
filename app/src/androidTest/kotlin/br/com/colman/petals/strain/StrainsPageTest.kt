@@ -60,7 +60,7 @@ class StrainsPageTest : FunSpec({
 
   val cleanups = mutableListOf<() -> Unit>()
   afterTest {
-    cleanups.forEach { it() }
+    cleanups.forEach { cleanup -> cleanup() }
     cleanups.clear()
   }
 

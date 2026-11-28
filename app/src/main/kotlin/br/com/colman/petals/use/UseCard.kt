@@ -244,7 +244,7 @@ private fun EditDialogButton(use: Use, onEditUse: (Use) -> Unit) {
   Icon(Icons.Default.Edit, null, Modifier.clickable { openDialog = true })
 }
 
-@Suppress("NAME_SHADOWING")
+@Suppress("NAME_SHADOWING", "NoNameShadowing")
 @Composable
 @Preview
 private fun EditUseDialog(

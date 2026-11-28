@@ -19,6 +19,7 @@ import br.com.colman.petals.R.string.strain_archived
 import br.com.colman.petals.R.string.strain_name
 import br.com.colman.petals.strain.repository.Strain
 import io.kotest.matchers.collections.shouldBeEmpty
+import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import java.math.BigDecimal
 
@@ -83,8 +84,9 @@ class StrainFieldTest : FunSpec({
       onNode(hasSetTextAction() and hasText(activity!!.getString(strain_name))).performTextInput("Aurora 20/1")
       onNodeWithText(activity!!.getString(ok)).performClick()
 
-      created!!.name shouldBe "Aurora 20/1"
-      strainId.value shouldBe created!!.id
+      val strain = created.shouldNotBeNull()
+      strain.name shouldBe "Aurora 20/1"
+      strainId.value shouldBe strain.id
     }
   }
 })
