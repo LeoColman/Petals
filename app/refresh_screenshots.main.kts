@@ -1,19 +1,18 @@
 #!/usr/bin/env kotlin
 
 @file:DependsOn("org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0")
-@file:DependsOn("io.ktor:ktor-server-core-jvm:2.3.13")
-@file:DependsOn("io.ktor:ktor-server-netty-jvm:2.3.13")
-@file:DependsOn("io.ktor:ktor-server-content-negotiation-jvm:2.3.13")
-@file:DependsOn("io.ktor:ktor-serialization-kotlinx-json-jvm:2.3.13")
-@file:DependsOn("io.ktor:ktor-server-host-common-jvm:2.3.13")
+@file:DependsOn("io.ktor:ktor-server-core-jvm:3.6.2")
+@file:DependsOn("io.ktor:ktor-server-netty-jvm:3.6.2")
+@file:DependsOn("io.ktor:ktor-server-content-negotiation-jvm:3.6.2")
+@file:DependsOn("io.ktor:ktor-serialization-kotlinx-json-jvm:3.6.2")
+@file:DependsOn("io.ktor:ktor-server-host-common-jvm:3.6.2")
 
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.content.PartData
 import io.ktor.http.content.forEachPart
-import io.ktor.http.content.streamProvider
 import io.ktor.serialization.kotlinx.json.json
-import io.ktor.server.application.call
 import io.ktor.server.application.install
+import io.ktor.server.engine.EmbeddedServer
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
 import io.ktor.server.netty.NettyApplicationEngine
@@ -22,6 +21,7 @@ import io.ktor.server.request.receiveMultipart
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.post
 import io.ktor.server.routing.routing
+import io.ktor.utils.io.jvm.javaio.toInputStream
 import java.io.File
 
 // Function to disable animations via ADB
@@ -37,7 +37,7 @@ fun disableAnimations() {
   println("Animations in the emulator have been disabled")
 }
 
-fun startServer(): NettyApplicationEngine {
+fun startServer(): EmbeddedServer<NettyApplicationEngine, NettyApplicationEngine.Configuration> {
   return embeddedServer(Netty, port = 8081) {
     install(ContentNegotiation) {
       json()
@@ -56,7 +56,7 @@ fun startServer(): NettyApplicationEngine {
               dir.mkdirs()
             }
             val file = File(dir, part.originalFileName ?: "screenshot.png")
-            part.streamProvider().use { input -> file.outputStream().buffered().use { input.copyTo(it) } }
+            part.provider().toInputStream().use { input -> file.outputStream().buffered().use { input.copyTo(it) } }
           }
           part.dispose()
         }
