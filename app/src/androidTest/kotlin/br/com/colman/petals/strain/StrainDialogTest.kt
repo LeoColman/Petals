@@ -23,6 +23,7 @@ import br.com.colman.petals.R.string.strain_name_taken
 import br.com.colman.petals.R.string.thc_percent
 import br.com.colman.petals.strain.repository.Strain
 import io.kotest.matchers.collections.shouldBeEmpty
+import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import java.math.BigDecimal
 
@@ -76,9 +77,10 @@ class StrainDialogTest : FunSpec({
       type(cost_per_gram_title, "9,80")
       onNodeWithText(activity!!.getString(ok)).assertIsEnabled().performClick()
 
-      saved!!.name shouldBe "Bedrocan"
-      saved!!.thcPercent shouldBe BigDecimal("22.5")
-      saved!!.costPerGram shouldBe BigDecimal("9.80")
+      val strain = saved.shouldNotBeNull()
+      strain.name shouldBe "Bedrocan"
+      strain.thcPercent shouldBe BigDecimal("22.5")
+      strain.costPerGram shouldBe BigDecimal("9.80")
     }
   }
 

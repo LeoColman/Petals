@@ -45,7 +45,7 @@ class StrainRepository(
    */
   fun summaries(dispatcher: CoroutineDispatcher = IO): Flow<Map<String, StrainSummary>> =
     strainQueries.selectStrainUses().asFlow().mapToList(dispatcher)
-      .map { rows -> rows.groupBy { it.strain_id!! }.mapValues { (_, uses) -> uses.toSummary() } }
+      .map { rows -> rows.groupBy { it.strain_id }.mapValues { (_, uses) -> uses.toSummary() } }
       .flowOn(dispatcher)
 
   /**

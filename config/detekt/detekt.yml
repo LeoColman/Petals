@@ -3,18 +3,37 @@ naming:
     constantPattern: "[A-Za-z][_A-Za-z0-9]*"
   FunctionNaming:
     ignoreAnnotated: [Composable]
-formatting:
+ktlint:
   Indentation:
     active: true
     autoCorrect: true
     indentSize: 2
   NoWildcardImports:
     active: true
+  # Rules detekt 2 turns on by default that would reformat the code. Off to keep the style detekt 1.23 enforced.
+  BlankLineBetweenWhenConditions:
+    active: false
+  ClassSignature:
+    active: false
+  EnumWrapping:
+    active: false
+  FunctionExpressionBody:
+    active: false
+  FunctionSignature:
+    active: false
+  PropertyName:
+    active: false
+  StatementWrapping:
+    active: false
+  TrailingCommaOnCallSite:
+    active: false
+  TrailingCommaOnDeclarationSite:
+    active: false
 complexity:
   TooManyFunctions:
-    thresholdInClasses: 12
+    allowedFunctionsPerClass: 11
 style:
   MagicNumber:
     active: false
-  UnusedPrivateMember:
+  UnusedPrivateFunction:
     ignoreAnnotated: [Preview]

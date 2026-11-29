@@ -67,7 +67,7 @@ import org.koin.compose.koinInject
 import java.time.LocalDate
 import java.time.LocalTime
 
-@Suppress("NAME_SHADOWING", "LongParameterList")
+@Suppress("NAME_SHADOWING", "NoNameShadowing", "LongParameterList")
 @Composable
 fun AddUseForm(
   amount: MutableState<String>,

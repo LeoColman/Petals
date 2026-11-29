@@ -28,8 +28,8 @@ class UseIOModuleTest : FunSpec({
 
   // The importer writes to the app's own database, so the uses and the strain this test adds are removed after it.
   afterTest {
-    useRepository.all().first().filter { it.id in FixtureUseIds }.forEach(useRepository::delete)
-    strainRepository.allNow().filter { it.id == FixtureStrainId }.forEach(strainRepository::delete)
+    useRepository.all().first().filter { use -> use.id in FixtureUseIds }.forEach(useRepository::delete)
+    strainRepository.allNow().filter { strain -> strain.id == FixtureStrainId }.forEach(strainRepository::delete)
   }
 
   test("should import and export data maintaining integrity") {
