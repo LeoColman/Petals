@@ -1,6 +1,6 @@
 [versions]
 datastore = "1.3.0"
-compose = "1.13.0"
+compose = "1.13.1"
 detekt = "2.0.0-alpha.6"
 documentfile = "1.1.0"
 glance = "1.2.0"
