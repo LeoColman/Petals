@@ -20,7 +20,7 @@ import br.com.colman.petals.use.pause.repository.PauseRepository
 fun PauseCards(
   pauseRepository: PauseRepository
 ) {
-  val pauses by pauseRepository.getAll().collectAsState(listOf())
+  val pauses by pauseRepository.getAll().collectAsState(emptyList())
   var editingPause: Pause? by remember {
     mutableStateOf(null)
   }

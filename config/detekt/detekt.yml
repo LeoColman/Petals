@@ -35,5 +35,8 @@ complexity:
 style:
   MagicNumber:
     active: false
+  StringShouldBeRawString:
+    # The CSV test fixtures spell out \n, \r\n and \" on purpose. A raw string would hide the carriage returns.
+    excludes: ['**/test/**']
   UnusedPrivateFunction:
     ignoreAnnotated: [Preview]

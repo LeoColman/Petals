@@ -12,7 +12,7 @@ import compose.icons.tablericons.Calendar
 @Composable
 fun DateListItem(
   dateFormat: String = "",
-  dateFormatList: List<String> = listOf(),
+  dateFormatList: List<String> = emptyList(),
   setDateFormat: (String) -> Unit = {}
 ) {
   DialogListItem(
@@ -27,7 +27,7 @@ fun DateListItem(
 @Composable
 private fun DateDialog(
   initialDateFormat: String = "",
-  dateFormatList: List<String> = listOf(),
+  dateFormatList: List<String> = emptyList(),
   setDateFormat: (String) -> Unit = {},
   onDismiss: () -> Unit = {},
 ) {
