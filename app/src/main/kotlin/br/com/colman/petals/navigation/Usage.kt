@@ -65,7 +65,6 @@ import compose.icons.TablerIcons
 import compose.icons.tablericons.ListSearch
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import java.time.LocalTime
@@ -100,7 +99,7 @@ fun Usage(
     }
   }
 
-  val pauses by pauseRepository.getAll().collectAsState(listOf())
+  val pauses by pauseRepository.getAll().collectAsState(emptyList())
   val isAnyPauseActive by remember { derivedStateOf { pauses.any { it.isActive(currentTime) } } }
   var addUseRequest by remember { mutableStateOf<AddUseRequest?>(null) }
   val usesWithStrains by remember(useRepository) { useRepository.allWithStrains() }.collectAsState(emptyList())

@@ -12,7 +12,7 @@ import compose.icons.tablericons.CircleOff
 @Composable
 fun MillisecondsBarEnabledListItem(
   millisEnabled: String = "",
-  millisOptions: List<String> = listOf(),
+  millisOptions: List<String> = emptyList(),
   setMillisEnabled: (String) -> Unit = {}
 ) {
   DialogListItem(
@@ -27,7 +27,7 @@ fun MillisecondsBarEnabledListItem(
 @Composable
 private fun MillisecondsEnabledDialog(
   initialMillisecondsEnabled: String = "",
-  millisecondsEnabledList: List<String> = listOf(),
+  millisecondsEnabledList: List<String> = emptyList(),
   setMillisecondsEnabled: (String) -> Unit = {},
   onDismiss: () -> Unit = {},
 ) {

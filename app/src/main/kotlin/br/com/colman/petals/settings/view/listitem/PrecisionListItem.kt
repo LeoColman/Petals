@@ -12,7 +12,7 @@ import compose.icons.tablericons.Calculator
 @Composable
 fun PrecisionListItem(
   decimalPrecision: Int = 2,
-  decimalPrecisionList: List<Int> = listOf(),
+  decimalPrecisionList: List<Int> = emptyList(),
   setDecimalPrecision: (Int) -> Unit = {}
 ) {
   DialogListItem(
@@ -27,7 +27,7 @@ fun PrecisionListItem(
 @Composable
 private fun PrecisionDialog(
   initialDecimalPrecision: Int = 2,
-  decimalPrecisionList: List<Int> = listOf(),
+  decimalPrecisionList: List<Int> = emptyList(),
   setDecimalPrecision: (Int) -> Unit = {},
   onDismiss: () -> Unit = {},
 ) {

@@ -16,7 +16,7 @@ import compose.icons.tablericons.Clock
 @Composable
 fun ClockListItem(
   is24HoursFormat: Boolean = false,
-  clockFormatList: List<String> = listOf(),
+  clockFormatList: List<String> = emptyList(),
   setIs24HoursFormat: (Boolean) -> Unit = {}
 ) {
   DialogListItem(
@@ -38,7 +38,7 @@ fun ClockListItem(
 @Composable
 private fun ClockDialog(
   is24HoursFormat: Boolean = false,
-  clockFormatList: List<String> = listOf(),
+  clockFormatList: List<String> = emptyList(),
   setIs24HoursFormat: (Boolean) -> Unit = {},
   onDismiss: () -> Unit = {},
 ) {

@@ -12,7 +12,7 @@ import compose.icons.tablericons.Language
 @Composable
 fun LanguageListItem(
   appLanguage: String = "English",
-  appLanguageList: List<String> = listOf(),
+  appLanguageList: List<String> = emptyList(),
   setAppLanguage: (String) -> Unit = {}
 ) {
   DialogListItem(
@@ -27,7 +27,7 @@ fun LanguageListItem(
 @Composable
 private fun LanguageDialog(
   initialAppLanguage: String = "",
-  appLanguageList: List<String> = listOf(),
+  appLanguageList: List<String> = emptyList(),
   setAppLanguage: (String) -> Unit = {},
   onDismiss: () -> Unit = {},
 ) {
