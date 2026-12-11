@@ -215,4 +215,5 @@
     <string name="not_rated">Non noté</string>
     <string name="add_half_star">Ajouter une demi-étoile</string>
     <string name="clear_rating">Effacer la note</string>
+    <string name="drug_test">Deogentest</string>
 </resources>
