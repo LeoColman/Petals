@@ -82,7 +82,7 @@
     </plurals>
     <string name="ten_seconds_source">Quelle: Azorlosa JL, Greenwald MK, Stitzer ML. Marijuana smoking: effects of varying puff volume and breathhold duration. J Pharmacol Exp Ther. 1995. Feb;272(2):560–9. PMID: 7853169.</string>
     <string name="repository_link_description">Diese App ist Open Source und freie Software unter der AGPL-3.0-Lizenz. Der Quellcode ist auf GitHub unter github.com/LeoColman/Petals verfügbar</string>
-    <string name="symptoms_introduction">In einer Studie von Budney et al. von der University of Vermont wurde ermittelt, wie sich Entzugserscheinungen auf Cannabiskonsumenten auswirken und abklingen. Unten siehst du eine Schätzung deiner aktuellen Situation auf der Grundlage des Datums deines letzten Konsums.</string>
+    <string name="symptoms_introduction">In einer Studie von Budney et al. von der University of Vermont wurde ermittelt, wie sich Entzugserscheinungen auf Cannabiskonsumenten auswirken und abklingen. Unten siehst du eine Schätzung deiner aktuellen Situation. Um die Toleranzbildung zu berücksichtigen, basiert die Schätzung auf deinem aktuellen Konsum im Verhältnis zu deinem regulären Konsum und nicht bloß auf dem Datum deines letzten Konsums.</string>
     <string name="date_format_label">Datumsformat</string>
     <string name="what_date_format_should_be_used">Welches Datumsformat sollte verwendet werden?</string>
     <string name="time_format_label">Zeitformat</string>
@@ -243,4 +243,24 @@
     <string name="not_rated">Nicht bewertet</string>
     <string name="add_half_star">Einen halben Stern hinzufügen</string>
     <string name="clear_rating">Bewertung löschen</string>
+    <string name="effective_abstinence_explained">Dein Körper ist auf dem Level, wo eine regulär konsumierende Person %1$s nach einem Konsumstopp wäre. Dein letzter Konsum war vor %$2s.</string>
+    <string name="effective_abstinence_sessions_mode">Basierend darauf, wie häufig du Einträge erfasst, da die meisten deiner Einträge keine Menge erfassen.</string>
+    <string name="effective_abstinence_unavailable">Noch keine ausreichende Historie, weshalb dies die Zeit seit deinem letzten Konsum anzeigt.</string>
+    <string name="effective_abstinence_disabled">Die Toleranzanpassung ist ausgeschaltet, weshalb dies die Zeit seit deinem letzten Konsum anzeigt.</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Fortfahren</string>
+    <string name="auto_export">Automatischer täglicher Export</string>
+    <string name="auto_export_description">Speichere jeden Tag ein automatisches Backup von deinen Konsumeinträgen in einem Ordner deiner Wahl. Dies funktioniert auch mit Ordern die mit einer Cloud synchronisiert werden.</string>
+    <string name="auto_export_secondary">%1$s — %2$s</string>
+    <string name="auto_export_chosen_folder">Ordner: %s</string>
+    <string name="auto_export_never_exported">Noch nicht exportiert</string>
+    <string name="auto_export_last_export">Letzter Export: %s</string>
+    <string name="auto_export_last_failed">Der letzte Export ist fehlgeschlagen und wird wiederholt.</string>
+    <string name="auto_export_folder_unavailable">Ordner ist nicht verfügbar. Schalte aus und wieder ein um einen neuen Ordner zu wählen.</string>
+    <string name="break_period_in_stats_enabled">Konsumpausen</string>
+    <string name="enable_or_disable_break_period_in_stats">Aktivieren oder deaktiviere Konsumpausen in dem stündlichen Graph</string>
+    <string name="tolerance_model_enabled">Berücksichtige Toleranz beim Entzug</string>
+    <string name="enable_or_disable_tolerance_model">Schätze die Entzugserscheinungen basierend auf deinem aktuellen Konsum im Verhältnis zu deinem regulären Konsum</string>
+    <string name="current_hold">Dein Atemzug</string>
+    <string name="holding_past_peak">Du hältst %1$s s über die Spitze hinaus</string>
 </resources>
