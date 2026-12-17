@@ -52,7 +52,7 @@
     <string name="change_period">Ubah periode</string>
     <string name="grams">Gram</string>
     <string name="grams_distribution_per_hour_of_day">Distribusi gram per jam dalam sehari</string>
-    <string name="current_thc_concentration">Konsentrasi THC saat ini: %s %</string>
+    <string name="current_thc_concentration">Konsentrasi THC saat ini: %s \%%</string>
     <string name="thc_concentration">Konsentrasi THC(%)</string>
     <string name="current_withdrawal_discomfort">Ketidaknyamanan putus zat saat ini: %s</string>
     <string name="discomfort_strength">Tingkat ketidaknyamanan</string>
