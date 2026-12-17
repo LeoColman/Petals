@@ -243,7 +243,7 @@
     <string name="not_rated">Nicht bewertet</string>
     <string name="add_half_star">Einen halben Stern hinzufügen</string>
     <string name="clear_rating">Bewertung löschen</string>
-    <string name="effective_abstinence_explained">Dein Körper ist auf dem Level, wo eine regulär konsumierende Person %1$s nach einem Konsumstopp wäre. Dein letzter Konsum war vor %$2s.</string>
+    <string name="effective_abstinence_explained">Dein Körper ist auf dem Level, wo eine regulär konsumierende Person %1$s nach einem Konsumstopp wäre. Dein letzter Konsum war vor %2$s.</string>
     <string name="effective_abstinence_sessions_mode">Basierend darauf, wie häufig du Einträge erfasst, da die meisten deiner Einträge keine Menge erfassen.</string>
     <string name="effective_abstinence_unavailable">Noch keine ausreichende Historie, weshalb dies die Zeit seit deinem letzten Konsum anzeigt.</string>
     <string name="effective_abstinence_disabled">Die Toleranzanpassung ist ausgeschaltet, weshalb dies die Zeit seit deinem letzten Konsum anzeigt.</string>
