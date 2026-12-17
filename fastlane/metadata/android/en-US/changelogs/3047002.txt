@@ -1,0 +1,1 @@
+Updated the German and French translations. Also updated the libraries the app is built on.
