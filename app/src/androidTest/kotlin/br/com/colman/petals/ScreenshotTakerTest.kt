@@ -16,7 +16,6 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeUp
 import br.com.colman.kotest.FunSpec
 import br.com.colman.petals.navigation.Page
-import br.com.colman.petals.use.io.input.UseImporter
 import br.com.colman.petals.use.repository.BlockType
 import br.com.colman.petals.use.repository.CensorshipRepository
 import com.github.kittinunf.fuel.Fuel
@@ -24,8 +23,6 @@ import com.github.kittinunf.fuel.core.FileDataPart
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.lang.Thread.sleep
-import java.time.LocalDateTime
-import java.time.temporal.ChronoUnit
 import java.util.Locale
 
 val locales = listOf(
@@ -49,15 +46,15 @@ val locales = listOf(
 class ScreenshotTakerTest : FunSpec({
 
   var usesImported = false
-  fun importUses(activity: MainActivity) {
+  fun importUses() {
     if (usesImported) return
-    activity.importDemoUses()
+    importDemoUses()
     usesImported = true
   }
 
   test("ScreenShot 1") {
     runAndroidComposeUiTest<MainActivity> {
-      importUses(activity!!)
+      importUses()
 
       locales.forEach { (lang, country) ->
         activity?.setLocale(Locale(lang, country))
@@ -73,7 +70,7 @@ class ScreenshotTakerTest : FunSpec({
 
   test("ScreenShot 2") {
     runAndroidComposeUiTest<MainActivity> {
-      importUses(activity!!)
+      importUses()
 
       locales.forEach { (lang, country) ->
         activity?.setLocale(Locale(lang, country))
@@ -111,7 +108,7 @@ class ScreenshotTakerTest : FunSpec({
 
   test("ScreenShot 4") {
     runAndroidComposeUiTest<MainActivity> {
-      importUses(activity!!)
+      importUses()
 
       locales.forEach { (lang, country) ->
         activity?.setLocale(Locale(lang, country))
@@ -127,7 +124,7 @@ class ScreenshotTakerTest : FunSpec({
 
   test("ScreenShot 5") {
     runAndroidComposeUiTest<MainActivity> {
-      importUses(activity!!)
+      importUses()
 
       onNodeWithTag(Page.Stats.name).performClick()
 
@@ -148,7 +145,7 @@ class ScreenshotTakerTest : FunSpec({
 
   test("ScreenShot 6") {
     runAndroidComposeUiTest<MainActivity> {
-      importUses(activity!!)
+      importUses()
 
       locales.forEach { (lang, country) ->
         activity?.setLocale(Locale(lang, country))
@@ -170,19 +167,6 @@ class ScreenshotTakerTest : FunSpec({
     }
   }
 })
-
-private fun MainActivity.importDemoUses() {
-  val useImporter by koin.inject<UseImporter>()
-
-  val millisFromLastUseToToday = ChronoUnit.MILLIS.between(
-    LocalDateTime.parse("2024-05-31T22:36:48.184"),
-    LocalDateTime.now().withHour(22).withMinute(36).minusDays(1)
-  )
-
-  useImporter.import(assets.open("HeavyUse.csv").readAllBytes().decodeToString()) {
-    it.copy(date = it.date.plus(millisFromLastUseToToday, ChronoUnit.MILLIS))
-  }.getOrThrow()
-}
 
 private fun MainActivity.setLocale(locale: Locale) {
   val resources = baseContext.resources
