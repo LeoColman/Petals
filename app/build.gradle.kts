@@ -203,6 +203,8 @@ dependencies {
   testImplementation(libs.kotlinx.coroutines.test)
 
   // Compose
+  // The bundle names compose-ui even though material brings it in, because material can ask for an older one. The
+  // tooling below lifts it only for compiling and for debug, so release would ship without what we compiled against.
   implementation(libs.bundles.compose)
   compileOnly(libs.compose.material.tooling)
   debugRuntimeOnly(libs.compose.material.tooling)

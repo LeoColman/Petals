@@ -28,6 +28,7 @@ compose-material-icons = { module = "androidx.compose.material:material-icons-ex
 compose-material-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "compose" }
 compose-navigation = "androidx.navigation:navigation-compose:2.10.2"
 compose-tabler-icons = "br.com.devsrsouza.compose.icons:tabler-icons:1.1.1"
+compose-ui = { module = "androidx.compose.ui:ui", version.ref = "compose" }
 compose-ui-test = { module = "androidx.compose.ui:ui-test", version.ref = "compose" }
 datastore-android = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 datastore-core = { module = "androidx.datastore:datastore-core", version.ref = "datastore" }
@@ -89,6 +90,7 @@ compose = [
     "compose-material-icons",
     "compose-navigation",
     "compose-tabler-icons",
+    "compose-ui",
 ]
 compose-test = [
     "compose-ui-test",
