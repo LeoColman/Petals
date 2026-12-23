@@ -53,8 +53,8 @@ android {
     applicationId = "br.com.colman.petals"
     minSdk = 26
     targetSdk = 36
-    versionCode = 3047002
-    versionName = "3.47.2"
+    versionCode = 3047003
+    versionName = "3.47.3"
 
     testApplicationId = "$applicationId.test"
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

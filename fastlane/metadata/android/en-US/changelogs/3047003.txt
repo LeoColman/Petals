@@ -1,0 +1,1 @@
+Fixed a crash when adding a use, which happened to everyone on 3.47.2. Also fixed the Symptoms page crashing in Indonesian.
