@@ -59,6 +59,15 @@ android {
     testApplicationId = "$applicationId.test"
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     testFunctionalTest = true
+
+    // Every language the app has strings for, read by EveryPageInEveryLanguageTest. Listing the
+    // folders here means a language Weblate adds is tested without anyone editing a list.
+    testInstrumentationRunnerArguments["translatedLanguages"] = file("src/main/res")
+      .listFiles { dir -> dir.name.startsWith("values-") && dir.resolve("strings.xml").exists() }
+      .orEmpty()
+      .map { it.name.removePrefix("values-").replace("-r", "-") }
+      .sorted()
+      .joinToString(",")
   }
 
   signingConfigs {
