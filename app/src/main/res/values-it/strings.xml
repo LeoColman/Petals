@@ -76,7 +76,7 @@
     <string name="see_more">Vedi altro</string>
     <string name="delete_use_title">Elimina uso</string>
     <string name="what_decimal_precision_should_be_used">Quale precisione decimale deve essere visualizzata nella pagina Utilizzo</string>
-    <string name="share_app_message">Ehi, l\'app Petals mi aiuta\\nScaricala da Google Play:\\nhttps://play.google.com/store/apps/details?id=br.com.colman.petals\\noppure da F-Droid\\nhttps://f-droid.org/packages/br.com.colman.petals/</string>
+    <string name="share_app_message">Ehi, l\'app Petals mi aiuta\nScaricala da Google Play:\nhttps://play.google.com/store/apps/details?id=br.com.colman.petals\noppure da F-Droid\nhttps://f-droid.org/packages/br.com.colman.petals/</string>
     <string name="cost_per_gram_title">Prezzo al grammo</string>
     <string name="end_date">Data di fine</string>
     <string name="thc_concentration">Concentrazione di THC(%)</string>
